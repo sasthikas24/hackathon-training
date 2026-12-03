@@ -20,7 +20,7 @@ public class Student {
         System.out.println("Student ID: " + studentId);
         System.out.println("Name: " + name);
         System.out.println("Age: " + age);
-        System.out.println("Course: " + course);
+        System.out.println("Student Course: " + course);
         System.out.println("Email: " + email);
     }
 

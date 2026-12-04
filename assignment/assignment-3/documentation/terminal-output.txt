@@ -1,0 +1,95 @@
+
+1. FEATURE BRANCH CREATION
+--------------------------
+Command:
+git switch -c feature/add-student-details
+
+2. FEATURE COMMIT
+-----------------
+Command:
+git commit -m "assignment-3: add student email feature"
+
+Commit:
+3a42afb assignment-3: add student email feature
+
+3. MERGE CONFLICT CREATION
+--------------------------
+Branches:
+- feature/student-course-update
+- feature/student-course-format
+
+Command:
+git merge feature/student-course-update
+
+Result:
+CONFLICT (content): Merge conflict in assignment/assignment-3/student-records/Student.java
+
+4. CONFLICT RESOLUTION
+----------------------
+Resolved code:
+System.out.println("Student Course: " + course.toUpperCase());
+
+Java application output:
+Student ID: 101
+Name: Rahul
+Age: 21
+Student Course: COMPUTER SCIENCE
+Email: rahul@gmail.com
+
+Resolution commit:
+fdcb5cb assignment-3: resolve student course merge conflict
+
+5. DOCUMENTATION COMMIT
+-----------------------
+Commit:
+631e232 assignment-3: add README gitignore and conflict documentation
+
+6. MERGE FEATURE BRANCH INTO MAIN
+---------------------------------
+Command:
+git merge feature/student-course-format
+
+Result:
+Fast-forward
+4 files changed, 122 insertions(+), 1 deletion(-)
+
+7. GIT COMMIT HISTORY
+---------------------
+Command:
+git log --oneline --graph --decorate -8
+
+8. GITHUB REMOTE
+----------------
+Command:
+git remote -v
+
+Remote:
+https://github.com/sasthikas24/hackathon-training.git
+
+9. PUSH TO GITHUB
+-----------------
+Command:
+git push origin main
+
+Result:
+Push completed successfully.
+
+10. PULL FROM GITHUB
+--------------------
+Command:
+git pull origin main
+
+Result:
+Already up to date.
+
+11. FINAL GIT STATUS
+--------------------
+Command:
+git status
+
+Result:
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+

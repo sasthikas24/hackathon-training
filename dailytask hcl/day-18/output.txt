@@ -1,0 +1,35 @@
+mysql> source C:/Users/sasth/OneDrive/Desktop/hackathon training/dailytask hcl/day-18/normalisation.sql
+Query OK, 1 row affected (0.09 sec)
+
+Database changed
+Query OK, 0 rows affected (0.12 sec)
+
+Query OK, 0 rows affected (0.04 sec)
+
+Query OK, 0 rows affected (0.05 sec)
+
+Query OK, 0 rows affected (0.12 sec)
+
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
++------------+--------------+-------------+--------------+---------+----------+
+| student_id | student_name | course_name | faculty_name | fee     | semester |
++------------+--------------+-------------+--------------+---------+----------+
+| S101       | Arun         | Java        | Kumar        | 5000.00 |        1 |
+| S101       | Arun         | Python      | Ravi         | 4500.00 |        1 |
+| S102       | Priya        | Java        | Kumar        | 5000.00 |        1 |
+| S103       | Rahul        | SQL         | Meena        | 4000.00 |        2 |
++------------+--------------+-------------+--------------+---------+----------+
+4 rows in set (0.01 sec)
+
+mysql> notee

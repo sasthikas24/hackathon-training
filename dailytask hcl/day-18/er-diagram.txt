@@ -1,0 +1,46 @@
+﻿              COLLEGE REGISTRATION SYSTEM - ER DIAGRAM (3NF)
+              ===============================================
+
++----------------------+                 +----------------------+
+|       STUDENTS       |                 |     REGISTRATIONS    |
++----------------------+                 +----------------------+
+| PK student_id        | 1 --------- N   | PK, FK student_id    |
+| student_name         |                 | PK, FK course_id     |
+| UQ student_email     |                 | semester             |
++----------------------+                 +----------------------+
+                                                  |
+                                                  | N
+                                                  |
+                                                  | 1
+                                         +----------------------+
+                                         |       COURSES        |
+                                         +----------------------+
+                                         | PK course_id         |
+                                         | course_name          |
+                                         | FK faculty_id        |
+                                         | fee                  |
+                                         +----------------------+
+                                                  |
+                                                  | N
+                                                  |
+                                                  | 1
+                                         +----------------------+
+                                         |       FACULTY        |
+                                         +----------------------+
+                                         | PK faculty_id        |
+                                         | faculty_name         |
+                                         +----------------------+
+
+RELATIONSHIPS:
+1. STUDENTS  1:N  REGISTRATIONS
+2. COURSES   1:N  REGISTRATIONS
+3. FACULTY   1:N  COURSES
+
+STUDENTS and COURSES have an M:N relationship through REGISTRATIONS.
+
+KEY:
+PK = Primary Key
+FK = Foreign Key
+UQ = Unique Key
+
+NORMALIZATION: THIRD NORMAL FORM (3NF)

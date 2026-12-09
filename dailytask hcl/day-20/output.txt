@@ -1,0 +1,227 @@
+mysql> SOURCE C:/Users/sasth/OneDrive/Desktop/hackathon training/dailytask hcl/day-20/schema.sql;
+Query OK, 7 rows affected (0.19 sec)
+
+Query OK, 1 row affected (0.01 sec)
+
+Database changed
+Query OK, 0 rows affected (0.05 sec)
+
+Query OK, 0 rows affected (0.04 sec)
+
+Query OK, 0 rows affected (0.06 sec)
+
+Query OK, 0 rows affected (0.06 sec)
+
+Query OK, 0 rows affected (0.05 sec)
+
+Query OK, 0 rows affected (0.06 sec)
+
+Query OK, 0 rows affected (0.05 sec)
+
++------------------------+
+| Tables_in_ecommerce_db |
++------------------------+
+| categories             |
+| customers              |
+| employees              |
+| order_items            |
+| orders                 |
+| products               |
+| suppliers              |
++------------------------+
+7 rows in set (0.00 sec)
+
+mysql> 
+mysql> SOURCE C:/Users/sasth/OneDrive/Desktop/hackathon training/dailytask hcl/day-20/seed.sql;
+Database changed
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+Query OK, 12 rows affected (0.01 sec)
+Records: 12  Duplicates: 0  Warnings: 0
+
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+Query OK, 12 rows affected (0.01 sec)
+Records: 12  Duplicates: 0  Warnings: 0
+
+Query OK, 24 rows affected (0.01 sec)
+Records: 24  Duplicates: 0  Warnings: 0
+
+Query OK, 7 rows affected (0.01 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
++------------------+
+| total_categories |
++------------------+
+|                5 |
++------------------+
+1 row in set (0.00 sec)
+
++-----------------+
+| total_suppliers |
++-----------------+
+|               5 |
++-----------------+
+1 row in set (0.00 sec)
+
++----------------+
+| total_products |
++----------------+
+|             12 |
++----------------+
+1 row in set (0.00 sec)
+
++-----------------+
+| total_customers |
++-----------------+
+|              10 |
++-----------------+
+1 row in set (0.00 sec)
+
++--------------+
+| total_orders |
++--------------+
+|           12 |
++--------------+
+1 row in set (0.00 sec)
+
++-------------------+
+| total_order_items |
++-------------------+
+|                24 |
++-------------------+
+1 row in set (0.00 sec)
+
++-----------------+
+| total_employees |
++-----------------+
+|               7 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> SOURCE C:/Users/sasth/OneDrive/Desktop/hackathon training/dailytask hcl/day-20/queries.sql;
+Database changed
++-------------+---------------+------------------+
+| customer_id | customer_name | email            |
++-------------+---------------+------------------+
+|          10 | Ajay Patel    | ajay@example.com |
++-------------+---------------+------------------+
+1 row in set (0.00 sec)
+
++-----------------+---------------+
+| category_name   | total_revenue |
++-----------------+---------------+
+| Electronics     |     228000.00 |
+| Home Appliances |     104000.00 |
+| Sports          |      13500.00 |
+| Clothing        |      11800.00 |
+| Books           |       6600.00 |
++-----------------+---------------+
+5 rows in set (0.00 sec)
+
++-----------------+---------------------+
+| category_name   | average_order_value |
++-----------------+---------------------+
+| Electronics     |        28500.000000 |
+| Home Appliances |        26000.000000 |
++-----------------+---------------------+
+2 rows in set (0.00 sec)
+
++----------+---------+
+| employee | manager |
++----------+---------+
+| Ramesh   | NULL    |
+| Suresh   | Ramesh  |
+| Kavya    | Ramesh  |
+| Anand    | Suresh  |
+| Divya    | Suresh  |
+| Rahul    | Kavya   |
+| Priya    | Kavya   |
++----------+---------+
+7 rows in set (0.00 sec)
+
++-----------------+----------+
+| name            | type     |
++-----------------+----------+
+| Laptop          | Product  |
+| Smartphone      | Product  |
+| Headphones      | Product  |
+| T-Shirt         | Product  |
+| Jeans           | Product  |
+| Novel           | Product  |
+| SQL Guide       | Product  |
+| Washing Machine | Product  |
+| Refrigerator    | Product  |
+| Cricket Bat     | Product  |
+| Football        | Product  |
+| Unused Camera   | Product  |
+| Tech World      | Supplier |
+| Fashion Hub     | Supplier |
+| Book House      | Supplier |
+| Home Needs      | Supplier |
+| Sports Point    | Supplier |
++-----------------+----------+
+17 rows in set (0.00 sec)
+
++---------------+--------------+
+| customer_name | total_orders |
++---------------+--------------+
+| Arun Kumar    |            2 |
+| Priya Sharma  |            2 |
+| Rahul Verma   |            2 |
+| Sneha Reddy   |            1 |
+| Karthik Raj   |            1 |
+| Divya Mohan   |            1 |
+| Anitha Ravi   |            1 |
+| Vijay Kumar   |            1 |
+| Meena Suresh  |            1 |
+| Ajay Patel    |            0 |
++---------------+--------------+
+10 rows in set (0.00 sec)
+
++--------------+---------------------+
+| product_name | total_quantity_sold |
++--------------+---------------------+
+| T-Shirt      |                   8 |
+| Headphones   |                   6 |
+| Novel        |                   6 |
+| Football     |                   5 |
+| SQL Guide    |                   4 |
++--------------+---------------------+
+5 rows in set (0.00 sec)
+
++---------------+-------------+
+| customer_name | total_spent |
++---------------+-------------+
+| Rahul Verma   |    85000.00 |
+| Priya Sharma  |    84200.00 |
+| Arun Kumar    |    65800.00 |
+| Sneha Reddy   |    52000.00 |
+| Vijay Kumar   |    52000.00 |
++---------------+-------------+
+5 rows in set (0.00 sec)
+
++-------------+-----------------+
+| sales_month | monthly_revenue |
++-------------+-----------------+
+| 2026-01     |        65200.00 |
+| 2026-02     |        82800.00 |
+| 2026-03     |       100000.00 |
+| 2026-04     |       115900.00 |
++-------------+-----------------+
+4 rows in set (0.00 sec)
+
++------------+---------------+
+| product_id | product_name  |
++------------+---------------+
+|         12 | Unused Camera |
++------------+---------------+
+1 row in set (0.00 sec)
+
+mysql> notee

@@ -1,0 +1,356 @@
+mysql> SOURCE C:/Users/sasth/OneDrive/Desktop/hackathon training/dailytask hcl/day-19/schema.sql;
+Query OK, 2 rows affected (0.06 sec)
+
+Query OK, 1 row affected (0.01 sec)
+
+Database changed
+Query OK, 0 rows affected (0.04 sec)
+
+Query OK, 0 rows affected (0.04 sec)
+
++-----------------+-------------+------+-----+---------+----------------+
+| Field           | Type        | Null | Key | Default | Extra          |
++-----------------+-------------+------+-----+---------+----------------+
+| department_id   | int         | NO   | PRI | NULL    | auto_increment |
+| department_name | varchar(50) | NO   | UNI | NULL    |                |
+| location        | varchar(50) | NO   |     | NULL    |                |
++-----------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.00 sec)
+
++---------------+---------------+------+-----+---------+----------------+
+| Field         | Type          | Null | Key | Default | Extra          |
++---------------+---------------+------+-----+---------+----------------+
+| employee_id   | int           | NO   | PRI | NULL    | auto_increment |
+| first_name    | varchar(50)   | NO   |     | NULL    |                |
+| last_name     | varchar(50)   | NO   |     | NULL    |                |
+| email         | varchar(100)  | NO   | UNI | NULL    |                |
+| salary        | decimal(10,2) | NO   |     | NULL    |                |
+| hire_date     | date          | NO   |     | NULL    |                |
+| department_id | int           | YES  | MUL | NULL    |                |
+| is_active     | tinyint(1)    | YES  |     | 1       |                |
++---------------+---------------+------+-----+---------+----------------+
+8 rows in set (0.00 sec)
+
+mysql> 
+mysql> SOURCE C:/Users/sasth/OneDrive/Desktop/hackathon training/dailytask hcl/day-19/seed.sql;
+Database changed
+Query OK, 6 rows affected (0.00 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+Query OK, 30 rows affected (0.00 sec)
+Records: 30  Duplicates: 0  Warnings: 0
+
++-------------------+
+| total_departments |
++-------------------+
+|                 6 |
++-------------------+
+1 row in set (0.00 sec)
+
++-----------------+
+| total_employees |
++-----------------+
+|              30 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> SOURCE C:/Users/sasth/OneDrive/Desktop/hackathon training/dailytask hcl/day-19/queries.sql;
+Database changed
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+| employee_id | first_name | last_name | email             | salary   | hire_date  | department_id | is_active |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+|           1 | Arun       | Kumar     | arun@gmail.com    | 65000.00 | 2022-01-15 |             1 |         1 |
+|           3 | Ajay       | Sharma    | ajay@gmail.com    | 75000.00 | 2020-06-10 |             1 |         1 |
+|           6 | Amit       | Patel     | amit@gmail.com    | 82000.00 | 2019-11-25 |             1 |         1 |
+|           9 | Divya      | Mohan     | divya@gmail.com   | 70000.00 | 2020-09-30 |             3 |         1 |
+|          11 | Meena      | Suresh    | meena@gmail.com   | 62000.00 | 2021-05-17 |             4 |         1 |
+|          12 | Vijay      | Kumar     | vijay@gmail.com   | 90000.00 | 2018-03-22 |             1 |         1 |
+|          15 | Lakshmi    | Devi      | lakshmi@gmail.com | 68000.00 | 2020-01-10 |             6 |         1 |
+|          16 | Abdul      | Rahman    | abdul@gmail.com   | 76000.00 | 2019-07-15 |             1 |         1 |
+|          19 | Akash      | Mehta     | akash@gmail.com   | 85000.00 | 2018-12-05 |             1 |         1 |
+|          21 | Deepak     | Joshi     | deepak@gmail.com  | 64000.00 | 2020-04-16 |             5 |         1 |
+|          23 | Manoj      | Das       | manoj@gmail.com   | 72000.00 | 2019-02-14 |             6 |         1 |
+|          25 | Aditya     | Kapoor    | aditya@gmail.com  | 88000.00 | 2018-08-27 |             1 |         1 |
+|          27 | Kavya      | Iyer      | kavya@gmail.com   | 61000.00 | 2021-06-02 |             4 |         1 |
+|          28 | Arjun      | Nair      | arjun@gmail.com   | 79000.00 | 2019-09-19 |             1 |         1 |
+|          30 | Varun      | Krishnan  | varun@gmail.com   | 67000.00 | 2020-12-17 |             6 |         1 |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+15 rows in set (0.00 sec)
+
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+| employee_id | first_name | last_name | email             | salary   | hire_date  | department_id | is_active |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+|           1 | Arun       | Kumar     | arun@gmail.com    | 65000.00 | 2022-01-15 |             1 |         1 |
+|           2 | Anitha     | Ravi      | anitha@gmail.com  | 55000.00 | 2021-03-20 |             2 |         1 |
+|           5 | Rahul      | Verma     | rahul@gmail.com   | 60000.00 | 2022-07-18 |             4 |         1 |
+|           7 | Sneha      | Reddy     | sneha@gmail.com   | 52000.00 | 2023-04-05 |             2 |         1 |
+|           9 | Divya      | Mohan     | divya@gmail.com   | 70000.00 | 2020-09-30 |             3 |         1 |
+|          10 | Anand      | Kumar     | anand@gmail.com   | 58000.00 | 2022-12-01 |             1 |         1 |
+|          11 | Meena      | Suresh    | meena@gmail.com   | 62000.00 | 2021-05-17 |             4 |         1 |
+|          14 | Rohit      | Singh     | rohit@gmail.com   | 53000.00 | 2022-02-28 |             5 |         1 |
+|          15 | Lakshmi    | Devi      | lakshmi@gmail.com | 68000.00 | 2020-01-10 |             6 |         1 |
+|          18 | Suresh     | Babu      | suresh@gmail.com  | 57000.00 | 2021-10-11 |             3 |         1 |
+|          20 | Nisha      | Paul      | nisha@gmail.com   | 51000.00 | 2022-05-09 |             4 |         1 |
+|          21 | Deepak     | Joshi     | deepak@gmail.com  | 64000.00 | 2020-04-16 |             5 |         1 |
+|          22 | Anjali     | Menon     | anjali@gmail.com  | 59000.00 | 2021-09-23 |             2 |         1 |
+|          26 | Ramesh     | Pillai    | ramesh@gmail.com  | 54000.00 | 2022-11-13 |             5 |         1 |
+|          27 | Kavya      | Iyer      | kavya@gmail.com   | 61000.00 | 2021-06-02 |             4 |         1 |
+|          29 | Neha       | Shah      | neha@gmail.com    | 50000.00 | 2023-03-25 |             2 |         1 |
+|          30 | Varun      | Krishnan  | varun@gmail.com   | 67000.00 | 2020-12-17 |             6 |         1 |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+17 rows in set (0.00 sec)
+
++-------------+------------+-----------+------------------+----------+------------+---------------+-----------+
+| employee_id | first_name | last_name | email            | salary   | hire_date  | department_id | is_active |
++-------------+------------+-----------+------------------+----------+------------+---------------+-----------+
+|           1 | Arun       | Kumar     | arun@gmail.com   | 65000.00 | 2022-01-15 |             1 |         1 |
+|           2 | Anitha     | Ravi      | anitha@gmail.com | 55000.00 | 2021-03-20 |             2 |         1 |
+|           3 | Ajay       | Sharma    | ajay@gmail.com   | 75000.00 | 2020-06-10 |             1 |         1 |
+|           6 | Amit       | Patel     | amit@gmail.com   | 82000.00 | 2019-11-25 |             1 |         1 |
+|          10 | Anand      | Kumar     | anand@gmail.com  | 58000.00 | 2022-12-01 |             1 |         1 |
+|          13 | Asha       | Nair      | asha@gmail.com   | 47000.00 | 2023-06-19 |             2 |         1 |
+|          16 | Abdul      | Rahman    | abdul@gmail.com  | 76000.00 | 2019-07-15 |             1 |         1 |
+|          19 | Akash      | Mehta     | akash@gmail.com  | 85000.00 | 2018-12-05 |             1 |         1 |
+|          22 | Anjali     | Menon     | anjali@gmail.com | 59000.00 | 2021-09-23 |             2 |         1 |
+|          25 | Aditya     | Kapoor    | aditya@gmail.com | 88000.00 | 2018-08-27 |             1 |         1 |
+|          28 | Arjun      | Nair      | arjun@gmail.com  | 79000.00 | 2019-09-19 |             1 |         1 |
++-------------+------------+-----------+------------------+----------+------------+---------------+-----------+
+11 rows in set (0.00 sec)
+
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+| employee_id | first_name | last_name | email             | salary   | hire_date  | department_id | is_active |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+|           1 | Arun       | Kumar     | arun@gmail.com    | 65000.00 | 2022-01-15 |             1 |         1 |
+|           3 | Ajay       | Sharma    | ajay@gmail.com    | 75000.00 | 2020-06-10 |             1 |         1 |
+|           4 | Priya      | Devi      | priya@gmail.com   | 48000.00 | 2023-02-12 |             3 |         1 |
+|           6 | Amit       | Patel     | amit@gmail.com    | 82000.00 | 2019-11-25 |             1 |         1 |
+|           8 | Karthik    | Raj       | karthik@gmail.com | 45000.00 | 2021-08-14 |             5 |         1 |
+|           9 | Divya      | Mohan     | divya@gmail.com   | 70000.00 | 2020-09-30 |             3 |         1 |
+|          10 | Anand      | Kumar     | anand@gmail.com   | 58000.00 | 2022-12-01 |             1 |         1 |
+|          12 | Vijay      | Kumar     | vijay@gmail.com   | 90000.00 | 2018-03-22 |             1 |         1 |
+|          14 | Rohit      | Singh     | rohit@gmail.com   | 53000.00 | 2022-02-28 |             5 |         1 |
+|          16 | Abdul      | Rahman    | abdul@gmail.com   | 76000.00 | 2019-07-15 |             1 |         1 |
+|          18 | Suresh     | Babu      | suresh@gmail.com  | 57000.00 | 2021-10-11 |             3 |         1 |
+|          19 | Akash      | Mehta     | akash@gmail.com   | 85000.00 | 2018-12-05 |             1 |         1 |
+|          21 | Deepak     | Joshi     | deepak@gmail.com  | 64000.00 | 2020-04-16 |             5 |         1 |
+|          24 | Swathi     | Rao       | swathi@gmail.com  | 46000.00 | 2023-01-08 |             3 |         1 |
+|          25 | Aditya     | Kapoor    | aditya@gmail.com  | 88000.00 | 2018-08-27 |             1 |         1 |
+|          26 | Ramesh     | Pillai    | ramesh@gmail.com  | 54000.00 | 2022-11-13 |             5 |         1 |
+|          28 | Arjun      | Nair      | arjun@gmail.com   | 79000.00 | 2019-09-19 |             1 |         1 |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+17 rows in set (0.00 sec)
+
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+| employee_id | first_name | last_name | email             | salary   | hire_date  | department_id | is_active |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+|           1 | Arun       | Kumar     | arun@gmail.com    | 65000.00 | 2022-01-15 |             1 |         1 |
+|           2 | Anitha     | Ravi      | anitha@gmail.com  | 55000.00 | 2021-03-20 |             2 |         1 |
+|           3 | Ajay       | Sharma    | ajay@gmail.com    | 75000.00 | 2020-06-10 |             1 |         1 |
+|           5 | Rahul      | Verma     | rahul@gmail.com   | 60000.00 | 2022-07-18 |             4 |         1 |
+|           8 | Karthik    | Raj       | karthik@gmail.com | 45000.00 | 2021-08-14 |             5 |         1 |
+|           9 | Divya      | Mohan     | divya@gmail.com   | 70000.00 | 2020-09-30 |             3 |         1 |
+|          10 | Anand      | Kumar     | anand@gmail.com   | 58000.00 | 2022-12-01 |             1 |         1 |
+|          11 | Meena      | Suresh    | meena@gmail.com   | 62000.00 | 2021-05-17 |             4 |         1 |
+|          14 | Rohit      | Singh     | rohit@gmail.com   | 53000.00 | 2022-02-28 |             5 |         1 |
+|          15 | Lakshmi    | Devi      | lakshmi@gmail.com | 68000.00 | 2020-01-10 |             6 |         1 |
+|          18 | Suresh     | Babu      | suresh@gmail.com  | 57000.00 | 2021-10-11 |             3 |         1 |
+|          20 | Nisha      | Paul      | nisha@gmail.com   | 51000.00 | 2022-05-09 |             4 |         1 |
+|          21 | Deepak     | Joshi     | deepak@gmail.com  | 64000.00 | 2020-04-16 |             5 |         1 |
+|          22 | Anjali     | Menon     | anjali@gmail.com  | 59000.00 | 2021-09-23 |             2 |         1 |
+|          26 | Ramesh     | Pillai    | ramesh@gmail.com  | 54000.00 | 2022-11-13 |             5 |         1 |
+|          27 | Kavya      | Iyer      | kavya@gmail.com   | 61000.00 | 2021-06-02 |             4 |         1 |
+|          30 | Varun      | Krishnan  | varun@gmail.com   | 67000.00 | 2020-12-17 |             6 |         1 |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+17 rows in set (0.00 sec)
+
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+| employee_id | first_name | last_name | email             | salary   | hire_date  | department_id | is_active |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+|           1 | Arun       | Kumar     | arun@gmail.com    | 65000.00 | 2022-01-15 |             1 |         1 |
+|           2 | Anitha     | Ravi      | anitha@gmail.com  | 55000.00 | 2021-03-20 |             2 |         1 |
+|           3 | Ajay       | Sharma    | ajay@gmail.com    | 75000.00 | 2020-06-10 |             1 |         1 |
+|           4 | Priya      | Devi      | priya@gmail.com   | 48000.00 | 2023-02-12 |             3 |         1 |
+|           5 | Rahul      | Verma     | rahul@gmail.com   | 60000.00 | 2022-07-18 |             4 |         1 |
+|           6 | Amit       | Patel     | amit@gmail.com    | 82000.00 | 2019-11-25 |             1 |         1 |
+|           7 | Sneha      | Reddy     | sneha@gmail.com   | 52000.00 | 2023-04-05 |             2 |         1 |
+|           8 | Karthik    | Raj       | karthik@gmail.com | 45000.00 | 2021-08-14 |             5 |         1 |
+|           9 | Divya      | Mohan     | divya@gmail.com   | 70000.00 | 2020-09-30 |             3 |         1 |
+|          10 | Anand      | Kumar     | anand@gmail.com   | 58000.00 | 2022-12-01 |             1 |         1 |
+|          11 | Meena      | Suresh    | meena@gmail.com   | 62000.00 | 2021-05-17 |             4 |         1 |
+|          12 | Vijay      | Kumar     | vijay@gmail.com   | 90000.00 | 2018-03-22 |             1 |         1 |
+|          13 | Asha       | Nair      | asha@gmail.com    | 47000.00 | 2023-06-19 |             2 |         1 |
+|          14 | Rohit      | Singh     | rohit@gmail.com   | 53000.00 | 2022-02-28 |             5 |         1 |
+|          15 | Lakshmi    | Devi      | lakshmi@gmail.com | 68000.00 | 2020-01-10 |             6 |         1 |
+|          16 | Abdul      | Rahman    | abdul@gmail.com   | 76000.00 | 2019-07-15 |             1 |         1 |
+|          17 | Pooja      | Gupta     | pooja@gmail.com   | 49000.00 | 2023-08-21 |             2 |         1 |
+|          18 | Suresh     | Babu      | suresh@gmail.com  | 57000.00 | 2021-10-11 |             3 |         1 |
+|          19 | Akash      | Mehta     | akash@gmail.com   | 85000.00 | 2018-12-05 |             1 |         1 |
+|          20 | Nisha      | Paul      | nisha@gmail.com   | 51000.00 | 2022-05-09 |             4 |         1 |
+|          21 | Deepak     | Joshi     | deepak@gmail.com  | 64000.00 | 2020-04-16 |             5 |         1 |
+|          22 | Anjali     | Menon     | anjali@gmail.com  | 59000.00 | 2021-09-23 |             2 |         1 |
+|          23 | Manoj      | Das       | manoj@gmail.com   | 72000.00 | 2019-02-14 |             6 |         1 |
+|          24 | Swathi     | Rao       | swathi@gmail.com  | 46000.00 | 2023-01-08 |             3 |         1 |
+|          25 | Aditya     | Kapoor    | aditya@gmail.com  | 88000.00 | 2018-08-27 |             1 |         1 |
+|          26 | Ramesh     | Pillai    | ramesh@gmail.com  | 54000.00 | 2022-11-13 |             5 |         1 |
+|          27 | Kavya      | Iyer      | kavya@gmail.com   | 61000.00 | 2021-06-02 |             4 |         1 |
+|          28 | Arjun      | Nair      | arjun@gmail.com   | 79000.00 | 2019-09-19 |             1 |         1 |
+|          29 | Neha       | Shah      | neha@gmail.com    | 50000.00 | 2023-03-25 |             2 |         1 |
+|          30 | Varun      | Krishnan  | varun@gmail.com   | 67000.00 | 2020-12-17 |             6 |         1 |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+30 rows in set (0.00 sec)
+
++-------------+------------+-----------+------------------+----------+------------+---------------+-----------+
+| employee_id | first_name | last_name | email            | salary   | hire_date  | department_id | is_active |
++-------------+------------+-----------+------------------+----------+------------+---------------+-----------+
+|          12 | Vijay      | Kumar     | vijay@gmail.com  | 90000.00 | 2018-03-22 |             1 |         1 |
+|          25 | Aditya     | Kapoor    | aditya@gmail.com | 88000.00 | 2018-08-27 |             1 |         1 |
+|          19 | Akash      | Mehta     | akash@gmail.com  | 85000.00 | 2018-12-05 |             1 |         1 |
+|           6 | Amit       | Patel     | amit@gmail.com   | 82000.00 | 2019-11-25 |             1 |         1 |
+|          28 | Arjun      | Nair      | arjun@gmail.com  | 79000.00 | 2019-09-19 |             1 |         1 |
++-------------+------------+-----------+------------------+----------+------------+---------------+-----------+
+5 rows in set (0.00 sec)
+
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+| employee_id | first_name | last_name | email             | salary   | hire_date  | department_id | is_active |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+|          16 | Abdul      | Rahman    | abdul@gmail.com   | 76000.00 | 2019-07-15 |             1 |         1 |
+|          25 | Aditya     | Kapoor    | aditya@gmail.com  | 88000.00 | 2018-08-27 |             1 |         1 |
+|           3 | Ajay       | Sharma    | ajay@gmail.com    | 75000.00 | 2020-06-10 |             1 |         1 |
+|          19 | Akash      | Mehta     | akash@gmail.com   | 85000.00 | 2018-12-05 |             1 |         1 |
+|           6 | Amit       | Patel     | amit@gmail.com    | 82000.00 | 2019-11-25 |             1 |         1 |
+|          10 | Anand      | Kumar     | anand@gmail.com   | 58000.00 | 2022-12-01 |             1 |         1 |
+|           2 | Anitha     | Ravi      | anitha@gmail.com  | 55000.00 | 2021-03-20 |             2 |         1 |
+|          22 | Anjali     | Menon     | anjali@gmail.com  | 59000.00 | 2021-09-23 |             2 |         1 |
+|          28 | Arjun      | Nair      | arjun@gmail.com   | 79000.00 | 2019-09-19 |             1 |         1 |
+|           1 | Arun       | Kumar     | arun@gmail.com    | 65000.00 | 2022-01-15 |             1 |         1 |
+|          13 | Asha       | Nair      | asha@gmail.com    | 47000.00 | 2023-06-19 |             2 |         1 |
+|          21 | Deepak     | Joshi     | deepak@gmail.com  | 64000.00 | 2020-04-16 |             5 |         1 |
+|           9 | Divya      | Mohan     | divya@gmail.com   | 70000.00 | 2020-09-30 |             3 |         1 |
+|           8 | Karthik    | Raj       | karthik@gmail.com | 45000.00 | 2021-08-14 |             5 |         1 |
+|          27 | Kavya      | Iyer      | kavya@gmail.com   | 61000.00 | 2021-06-02 |             4 |         1 |
+|          15 | Lakshmi    | Devi      | lakshmi@gmail.com | 68000.00 | 2020-01-10 |             6 |         1 |
+|          23 | Manoj      | Das       | manoj@gmail.com   | 72000.00 | 2019-02-14 |             6 |         1 |
+|          11 | Meena      | Suresh    | meena@gmail.com   | 62000.00 | 2021-05-17 |             4 |         1 |
+|          29 | Neha       | Shah      | neha@gmail.com    | 50000.00 | 2023-03-25 |             2 |         1 |
+|          20 | Nisha      | Paul      | nisha@gmail.com   | 51000.00 | 2022-05-09 |             4 |         1 |
+|          17 | Pooja      | Gupta     | pooja@gmail.com   | 49000.00 | 2023-08-21 |             2 |         1 |
+|           4 | Priya      | Devi      | priya@gmail.com   | 48000.00 | 2023-02-12 |             3 |         1 |
+|           5 | Rahul      | Verma     | rahul@gmail.com   | 60000.00 | 2022-07-18 |             4 |         1 |
+|          26 | Ramesh     | Pillai    | ramesh@gmail.com  | 54000.00 | 2022-11-13 |             5 |         1 |
+|          14 | Rohit      | Singh     | rohit@gmail.com   | 53000.00 | 2022-02-28 |             5 |         1 |
+|           7 | Sneha      | Reddy     | sneha@gmail.com   | 52000.00 | 2023-04-05 |             2 |         1 |
+|          18 | Suresh     | Babu      | suresh@gmail.com  | 57000.00 | 2021-10-11 |             3 |         1 |
+|          24 | Swathi     | Rao       | swathi@gmail.com  | 46000.00 | 2023-01-08 |             3 |         1 |
+|          30 | Varun      | Krishnan  | varun@gmail.com   | 67000.00 | 2020-12-17 |             6 |         1 |
+|          12 | Vijay      | Kumar     | vijay@gmail.com   | 90000.00 | 2018-03-22 |             1 |         1 |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+30 rows in set (0.00 sec)
+
++-----------------+----------------+
+| department_name | employee_count |
++-----------------+----------------+
+| IT              |              9 |
+| HR              |              6 |
+| Finance         |              4 |
+| Marketing       |              4 |
+| Sales           |              4 |
+| Operations      |              3 |
++-----------------+----------------+
+6 rows in set (0.00 sec)
+
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+| employee_id | first_name | last_name | email             | salary   | hire_date  | department_id | is_active |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+|           1 | Arun       | Kumar     | arun@gmail.com    | 65000.00 | 2022-01-15 |             1 |         1 |
+|           2 | Anitha     | Ravi      | anitha@gmail.com  | 55000.00 | 2021-03-20 |             2 |         1 |
+|           3 | Ajay       | Sharma    | ajay@gmail.com    | 75000.00 | 2020-06-10 |             1 |         1 |
+|           4 | Priya      | Devi      | priya@gmail.com   | 48000.00 | 2023-02-12 |             3 |         1 |
+|           5 | Rahul      | Verma     | rahul@gmail.com   | 60000.00 | 2022-07-18 |             4 |         1 |
+|           6 | Amit       | Patel     | amit@gmail.com    | 82000.00 | 2019-11-25 |             1 |         1 |
+|           7 | Sneha      | Reddy     | sneha@gmail.com   | 52000.00 | 2023-04-05 |             2 |         1 |
+|           8 | Karthik    | Raj       | karthik@gmail.com | 45000.00 | 2021-08-14 |             5 |         1 |
+|           9 | Divya      | Mohan     | divya@gmail.com   | 70000.00 | 2020-09-30 |             3 |         1 |
+|          10 | Anand      | Kumar     | anand@gmail.com   | 58000.00 | 2022-12-01 |             1 |         1 |
+|          11 | Meena      | Suresh    | meena@gmail.com   | 62000.00 | 2021-05-17 |             4 |         1 |
+|          12 | Vijay      | Kumar     | vijay@gmail.com   | 90000.00 | 2018-03-22 |             1 |         1 |
+|          13 | Asha       | Nair      | asha@gmail.com    | 47000.00 | 2023-06-19 |             2 |         1 |
+|          14 | Rohit      | Singh     | rohit@gmail.com   | 53000.00 | 2022-02-28 |             5 |         1 |
+|          15 | Lakshmi    | Devi      | lakshmi@gmail.com | 68000.00 | 2020-01-10 |             6 |         1 |
+|          16 | Abdul      | Rahman    | abdul@gmail.com   | 76000.00 | 2019-07-15 |             1 |         1 |
+|          17 | Pooja      | Gupta     | pooja@gmail.com   | 49000.00 | 2023-08-21 |             2 |         1 |
+|          18 | Suresh     | Babu      | suresh@gmail.com  | 57000.00 | 2021-10-11 |             3 |         1 |
+|          19 | Akash      | Mehta     | akash@gmail.com   | 85000.00 | 2018-12-05 |             1 |         1 |
+|          20 | Nisha      | Paul      | nisha@gmail.com   | 51000.00 | 2022-05-09 |             4 |         1 |
+|          21 | Deepak     | Joshi     | deepak@gmail.com  | 64000.00 | 2020-04-16 |             5 |         1 |
+|          22 | Anjali     | Menon     | anjali@gmail.com  | 59000.00 | 2021-09-23 |             2 |         1 |
+|          23 | Manoj      | Das       | manoj@gmail.com   | 72000.00 | 2019-02-14 |             6 |         1 |
+|          24 | Swathi     | Rao       | swathi@gmail.com  | 46000.00 | 2023-01-08 |             3 |         1 |
+|          25 | Aditya     | Kapoor    | aditya@gmail.com  | 88000.00 | 2018-08-27 |             1 |         1 |
+|          26 | Ramesh     | Pillai    | ramesh@gmail.com  | 54000.00 | 2022-11-13 |             5 |         1 |
+|          27 | Kavya      | Iyer      | kavya@gmail.com   | 61000.00 | 2021-06-02 |             4 |         1 |
+|          28 | Arjun      | Nair      | arjun@gmail.com   | 79000.00 | 2019-09-19 |             1 |         1 |
+|          29 | Neha       | Shah      | neha@gmail.com    | 50000.00 | 2023-03-25 |             2 |         1 |
+|          30 | Varun      | Krishnan  | varun@gmail.com   | 67000.00 | 2020-12-17 |             6 |         1 |
++-------------+------------+-----------+-------------------+----------+------------+---------------+-----------+
+30 rows in set (0.00 sec)
+
++------------+-----------+----------+-----------------+
+| first_name | last_name | salary   | department_name |
++------------+-----------+----------+-----------------+
+| Vijay      | Kumar     | 90000.00 | IT              |
+| Aditya     | Kapoor    | 88000.00 | IT              |
+| Akash      | Mehta     | 85000.00 | IT              |
+| Amit       | Patel     | 82000.00 | IT              |
+| Arjun      | Nair      | 79000.00 | IT              |
+| Abdul      | Rahman    | 76000.00 | IT              |
+| Ajay       | Sharma    | 75000.00 | IT              |
++------------+-----------+----------+-----------------+
+7 rows in set (0.00 sec)
+
+Empty set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
++-------------+------------+----------+
+| employee_id | first_name | salary   |
++-------------+------------+----------+
+|           1 | Arun       | 70000.00 |
++-------------+------------+----------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-------------+------------+----------+
+| employee_id | first_name | salary   |
++-------------+------------+----------+
+|           1 | Arun       | 65000.00 |
++-------------+------------+----------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Empty set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-------------+------------+-----------+-----------------+----------+------------+---------------+-----------+
+| employee_id | first_name | last_name | email           | salary   | hire_date  | department_id | is_active |
++-------------+------------+-----------+-----------------+----------+------------+---------------+-----------+
+|          30 | Varun      | Krishnan  | varun@gmail.com | 67000.00 | 2020-12-17 |             6 |         1 |
++-------------+------------+-----------+-----------------+----------+------------+---------------+-----------+
+1 row in set (0.00 sec)
+
++-----------------+
+| total_employees |
++-----------------+
+|              30 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> notee

@@ -1,0 +1,164 @@
+mysql> SOURCE C:/Users/sasth/OneDrive/Desktop/hackathon training/dailytask hcl/day-21/constraints.sql;
+Database changed
+ERROR 3822 (HY000): Duplicate check constraint name 'chk_products_price'.
+ERROR 3822 (HY000): Duplicate check constraint name 'chk_order_items_quantity'.
+ERROR 3822 (HY000): Duplicate check constraint name 'chk_order_items_unit_price'.
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT
+    ->     tc.TABLE_NAME,
+    ->     tc.CONSTRAINT_NAME,
+    ->     cc.CHECK_CLAUSE
+    -> FROM information_schema.TABLE_CONSTRAINTS tc
+    -> JOIN information_schema.CHECK_CONSTRAINTS cc
+    ->     ON tc.CONSTRAINT_SCHEMA = cc.CONSTRAINT_SCHEMA
+    ->     AND tc.CONSTRAINT_NAME = cc.CONSTRAINT_NAME
+    -> WHERE tc.CONSTRAINT_SCHEMA = 'ecommerce_db'
+    -> AND tc.CONSTRAINT_TYPE = 'CHECK';
++-------------+----------------------------+--------------------+
+| TABLE_NAME  | CONSTRAINT_NAME            | CHECK_CLAUSE       |
++-------------+----------------------------+--------------------+
+| products    | chk_products_price         | (`price` > 0)      |
+| order_items | chk_order_items_quantity   | (`quantity` > 0)   |
+| order_items | chk_order_items_unit_price | (`unit_price` > 0) |
++-------------+----------------------------+--------------------+
+3 rows in set (0.00 sec)
+
+mysql> SHOW INDEX FROM orders;
++--------+------------+--------------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table  | Non_unique | Key_name                 | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++--------+------------+--------------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| orders |          0 | PRIMARY                  |            1 | order_id    | A         |          12 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| orders |          1 | idx_orders_customer_date |            1 | customer_id | A         |           9 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| orders |          1 | idx_orders_customer_date |            2 | order_date  | A         |          12 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++--------+------------+--------------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+3 rows in set (0.01 sec)
+
+mysql> EXPLAIN
+    -> SELECT order_id, customer_id, order_date
+    -> FROM orders IGNORE INDEX (idx_orders_customer_date)
+    -> WHERE customer_id = 1
+    -> AND order_date BETWEEN '2026-01-01' AND '2026-12-31';
++----+-------------+--------+------------+------+---------------+------+---------+------+------+----------+-------------+
+| id | select_type | table  | partitions | type | possible_keys | key  | key_len | ref  | rows | filtered | Extra       |
++----+-------------+--------+------------+------+---------------+------+---------+------+------+----------+-------------+
+|  1 | SIMPLE      | orders | NULL       | ALL  | NULL          | NULL | NULL    | NULL |   12 |     8.33 | Using where |
++----+-------------+--------+------------+------+---------------+------+---------+------+------+----------+-------------+
+1 row in set, 1 warning (0.00 sec)
+
+mysql> EXPLAIN
+    -> SELECT order_id, customer_id, order_date
+    -> FROM orders
+    -> WHERE customer_id = 1
+    -> AND order_date BETWEEN '2026-01-01' AND '2026-12-31';
++----+-------------+--------+------------+-------+--------------------------+--------------------------+---------+------+------+----------+--------------------------+
+| id | select_type | table  | partitions | type  | possible_keys            | key                      | key_len | ref  | rows | filtered | Extra                    |
++----+-------------+--------+------------+-------+--------------------------+--------------------------+---------+------+------+----------+--------------------------+
+|  1 | SIMPLE      | orders | NULL       | range | idx_orders_customer_date | idx_orders_customer_date | 7       | NULL |    2 |   100.00 | Using where; Using index |
++----+-------------+--------+------------+-------+--------------------------+--------------------------+---------+------+------+----------+--------------------------+
+1 row in set, 1 warning (0.00 sec)
+
+mysql> SHOW INDEX FROM order_items;
++-------------+------------+----------------------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table       | Non_unique | Key_name                         | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++-------------+------------+----------------------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| order_items |          0 | PRIMARY                          |            1 | item_id     | A         |          24 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| order_items |          1 | order_id                         |            1 | order_id    | A         |          12 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| order_items |          1 | idx_order_items_product_quantity |            1 | product_id  | A         |          11 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| order_items |          1 | idx_order_items_product_quantity |            2 | quantity    | A         |          19 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++-------------+------------+----------------------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+4 rows in set (0.00 sec)
+
+mysql> SOURCE C:/Users/sasth/OneDrive/Desktop/hackathon training/dailytask hcl/day-21/views.sql;
+Database changed
+Query OK, 0 rows affected (0.02 sec)
+
++-------------+-----------------+------------------+--------------+---------------+
+| category_id | category_name   | total_units_sold | total_orders | total_revenue |
++-------------+-----------------+------------------+--------------+---------------+
+|           1 | Electronics     |               12 |            5 |     228000.00 |
+|           4 | Home Appliances |                4 |            2 |     104000.00 |
+|           5 | Sports          |                8 |            2 |      13500.00 |
+|           2 | Clothing        |               11 |            2 |      11800.00 |
+|           3 | Books           |               10 |            3 |       6600.00 |
++-------------+-----------------+------------------+--------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> SHOW FULL TABLES
+    -> WHERE Table_type = 'VIEW';
++------------------------+------------+
+| Tables_in_ecommerce_db | Table_type |
++------------------------+------------+
+| vw_category_sales      | VIEW       |
++------------------------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM vw_category_sales;
++-------------+-----------------+------------------+--------------+---------------+
+| category_id | category_name   | total_units_sold | total_orders | total_revenue |
++-------------+-----------------+------------------+--------------+---------------+
+|           1 | Electronics     |               12 |            5 |     228000.00 |
+|           2 | Clothing        |               11 |            2 |      11800.00 |
+|           3 | Books           |               10 |            3 |       6600.00 |
+|           4 | Home Appliances |                4 |            2 |     104000.00 |
+|           5 | Sports          |                8 |            2 |      13500.00 |
++-------------+-----------------+------------------+--------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> SOURCE C:/Users/sasth/OneDrive/Desktop/hackathon training/dailytask hcl/day-21/cascade.sql;
+Database changed
+Query OK, 0 rows affected (0.04 sec)
+
+Query OK, 0 rows affected (0.02 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 0 rows affected (0.04 sec)
+
+Query OK, 1 row affected (0.01 sec)
+
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
++-----------+-------------+
+| parent_id | parent_name |
++-----------+-------------+
+|         1 | Parent A    |
++-----------+-------------+
+1 row in set (0.00 sec)
+
++----------+-----------+------------+
+| child_id | parent_id | child_name |
++----------+-----------+------------+
+|      101 |         1 | Child A    |
+|      102 |         1 | Child B    |
++----------+-----------+------------+
+2 rows in set (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Empty set (0.00 sec)
+
+Empty set (0.00 sec)
+
+mysql> SELECT COUNT(*) AS remaining_parents
+    -> FROM cascade_test_parent;
++-------------------+
+| remaining_parents |
++-------------------+
+|                 0 |
++-------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> SELECT COUNT(*) AS remaining_children
+    -> FROM cascade_test_child;
++--------------------+
+| remaining_children |
++--------------------+
+|                  0 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> notee;

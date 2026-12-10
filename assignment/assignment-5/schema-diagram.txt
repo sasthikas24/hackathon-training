@@ -1,0 +1,38 @@
+
+                  STUDENT
+        +---------------------------+
+        | PK student_id             |
+        |    first_name             |
+        |    last_name              |
+        |    email                  |
+        |    age                    |
+        +---------------------------+
+                    |
+                    | 1
+                    |
+                    | M
+               ENROLLMENT
+        +---------------------------+
+        | PK enrollment_id          |
+        | FK student_id             |
+        | FK course_id              |
+        |    enrollment_date        |
+        |    marks                  |
+        +---------------------------+
+                    |
+                    | M
+                    |
+                    | 1
+                  COURSE
+        +---------------------------+
+        | PK course_id              |
+        |    course_name            |
+        |    credits                |
+        +---------------------------+
+
+RELATIONSHIPS:
+
+1. Student to Enrollment: One-to-Many
+2. Course to Enrollment: One-to-Many
+3. Student to Course: Many-to-Many
+   (implemented through Enrollment)

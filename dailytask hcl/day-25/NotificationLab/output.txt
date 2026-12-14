@@ -1,0 +1,36 @@
+=== DAY 25: SPRING CORE CONCEPTS ===
+Project: NotificationLab
+
+--- Application Startup ---
+1. LifecycleDemo object created!
+2. LifecycleDemo initialized!
+SingletonDemo object created!
+
+--- Notification Demo ---
+Sending SMS Notification
+Saving notification to database: Welcome! Your notification was sent.
+
+--- Configuration Bean Demo ---
+Welcome to Spring Core Concepts!
+
+--- Singleton Scope Demo ---
+Singleton Object ID: 600199331
+Singleton Object ID: 600199331
+Are both objects same? true
+
+--- Prototype Scope Demo ---
+PrototypeDemo object created!
+PrototypeDemo object created!
+Prototype Object ID: 65438140
+Prototype Object ID: 1544147328
+Are both objects same? false
+
+--- Bean Lifecycle Demo ---
+3. LifecycleDemo is performing a task!
+
+Application tasks completed.
+
+--- Application Shutdown ---
+4. LifecycleDemo is being destroyed!
+
+BUILD SUCCESS

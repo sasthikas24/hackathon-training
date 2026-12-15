@@ -1,0 +1,57 @@
+DAY 28 - RESTFUL API DEVELOPMENT
+================================
+
+Project: Books API
+Framework: Spring Boot 3.5.6
+Java: 17
+Storage: In-memory ArrayList
+Testing Tool: Postman
+
+API TEST RESULTS
+----------------
+
+1. GET /api/books
+   Expected: 200 OK
+   Purpose: Retrieve all books
+
+2. GET /api/books/1
+   Expected: 200 OK
+   Purpose: Retrieve book by ID
+
+3. POST /api/books
+   Expected: 201 Created
+   Purpose: Create a new book
+   Location header: /api/books/5
+
+4. PUT /api/books/1
+   Expected: 200 OK
+   Purpose: Update a book
+
+5. DELETE /api/books/2
+   Expected: 204 No Content
+   Purpose: Delete a book
+
+6. GET /api/books/search?title=java
+   Expected: 200 OK
+   Purpose: Search by title
+
+7. GET /api/books/search?author=James
+   Expected: 200 OK
+   Purpose: Search by author
+
+8. GET /api/books/search?title=java&author=James
+   Expected: 200 OK
+   Purpose: Search by title and author
+
+9. GET /api/books/999
+   Expected: 404 Not Found
+   Purpose: Test nonexistent book
+
+10. DELETE /api/books/999
+    Expected: 404 Not Found
+    Purpose: Test nonexistent deletion
+
+CONCLUSION
+----------
+Implemented CRUD operations, query parameter search,
+in-memory storage, HTTP status codes, and Location header.

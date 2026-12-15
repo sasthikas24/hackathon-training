@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: blog-service
+
+  profiles:
+    default: dev
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+info:
+  application:
+    name: Blog Service
+    description: Blog Service Spring Boot Fundamentals

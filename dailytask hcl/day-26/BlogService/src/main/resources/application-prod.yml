@@ -1,0 +1,8 @@
+app:
+  name: Blog Service - Production
+  message: Welcome to Blog Service Production Environment
+  max-posts: 10000
+
+logging:
+  level:
+    com.hcl.blog: INFO

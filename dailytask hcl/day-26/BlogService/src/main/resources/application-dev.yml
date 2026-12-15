@@ -1,0 +1,8 @@
+app:
+  name: Blog Service - Development
+  message: Welcome to Blog Service Development Environment
+  max-posts: 100
+
+logging:
+  level:
+    com.hcl.blog: DEBUG

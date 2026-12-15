@@ -1,0 +1,39 @@
+DAY 27 - API DESIGN REVIEW
+School Library REST API
+=======================
+
+Framework: Spring Boot 3.5.6
+Java Version: 17
+Server Port: 8082
+
+API TEST RESULTS
+----------------
+
+1. GET /api/v1/books
+   Result: Successfully retrieved all books
+   Status: 200 OK
+
+2. GET /api/v1/books/1
+   Result: Successfully retrieved book by ID
+   Status: 200 OK
+
+3. POST /api/v1/books
+   Result: Successfully created a new book
+   Status: 201 Created
+
+4. PUT /api/v1/books/1
+   Result: Successfully updated an existing book
+   Status: 200 OK
+
+5. DELETE /api/v1/books/2
+   Result: Successfully deleted a book
+   Status: 204 No Content
+
+6. GET /api/v1/books/999
+   Result: Book not found
+   Status: 404 Not Found
+
+CONCLUSION
+----------
+Successfully implemented and tested REST API CRUD operations.
+Verified appropriate HTTP methods, resource URLs and status codes.

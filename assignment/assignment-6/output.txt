@@ -1,0 +1,99 @@
+﻿==================================================
+       STUDENT MANAGEMENT REST API
+                 OUTPUT
+==================================================
+
+Project: Student Management REST API
+Technology: Java 17, Spring Boot 3.5.7
+Database: H2 In-Memory Database
+Port: 8085
+
+1. APPLICATION DETAILS
+--------------------------------------------------
+Application: StudentManagementApplication
+Status: Started successfully
+Base URL: http://localhost:8085
+
+2. API ENDPOINT TESTING
+--------------------------------------------------
+
+POST /api/students
+Description: Create a new student
+Result: SUCCESS - HTTP 201 CREATED
+
+Sample Student:
+ID: 1
+Name: Arun Kumar
+Email: arun@example.com
+Age: 21
+Course: Computer Science
+
+GET /api/students
+Description: Retrieve all students
+Result: SUCCESS - HTTP 200 OK
+
+GET /api/students/1
+Description: Retrieve student by ID
+Result: SUCCESS - HTTP 200 OK
+
+PUT /api/students/1
+Description: Update complete student details
+Result: SUCCESS - HTTP 200 OK
+
+Updated Details:
+Name: Arun Kumar Updated
+Email: arun.updated@example.com
+Age: 22
+Course: Information Technology
+
+PATCH /api/students/1
+Description: Partially update student details
+Result: SUCCESS - HTTP 200 OK
+
+Updated Field:
+Course: Data Science
+
+DELETE /api/students/1
+Description: Delete student by ID
+Result: SUCCESS - HTTP 204 NO CONTENT
+
+GET /api/students
+Description: Verify student deletion
+Result: SUCCESS - HTTP 200 OK
+Response: Empty student list
+
+3. VALIDATION AND EXCEPTION HANDLING
+--------------------------------------------------
+Bean Validation: Implemented
+Invalid request handling: HTTP 400 BAD REQUEST
+Student not found: HTTP 404 NOT FOUND
+Duplicate email handling: HTTP 409 CONFLICT
+Malformed JSON handling: HTTP 400 BAD REQUEST
+Global exception handling: Implemented
+
+4. API DOCUMENTATION
+--------------------------------------------------
+Swagger UI:
+http://localhost:8085/swagger-ui.html
+
+OpenAPI JSON:
+http://localhost:8085/api-docs
+
+5. DATABASE
+--------------------------------------------------
+Database: H2
+JDBC URL: jdbc:h2:mem:studentdb
+H2 Console:
+http://localhost:8085/h2-console
+
+6. MAVEN BUILD
+--------------------------------------------------
+Command: mvn package
+Result: BUILD SUCCESS
+
+Generated JAR:
+target/student-management-api-1.0.0.jar
+
+==================================================
+                 END OF OUTPUT
+==================================================

@@ -1,0 +1,73 @@
+﻿DAY 30 - REST API VALIDATION AND GLOBAL EXCEPTION HANDLING
+==========================================================
+
+PROJECT: RestfulApiDevelopment
+JAVA: 17
+SPRING BOOT: 3.5.6
+SERVER PORT: 8083
+
+1. VALID POST REQUEST
+---------------------
+Endpoint: POST /api/books
+
+Input:
+{
+    "title": "Clean Code Second Edition",
+    "authorId": 3,
+    "isbn": "9780132350884",
+    "price": 799
+}
+
+Result: SUCCESS
+
+Response:
+{
+    "id": 5,
+    "authorId": 3,
+    "title": "Clean Code Second Edition",
+    "author": "Robert Martin",
+    "price": 799.0,
+    "isbn": "9780132350884"
+}
+
+2. INVALID POST REQUEST
+-----------------------
+Endpoint: POST /api/books
+
+Input:
+{
+    "title": " ",
+    "authorId": 0,
+    "isbn": "1234567890123",
+    "price": -10
+}
+
+HTTP STATUS: 400 Bad Request
+
+Result: SUCCESS - VALIDATION ERRORS RETURNED
+
+Errors:
+- price: Price must be greater than zero.
+- isbn: Invalid ISBN format.
+- authorId: Author ID must be positive.
+- title: Title must not be blank.
+
+3. ADDITIONAL VALIDATION TESTS
+------------------------------
+- ISBN-10 validation: Tested.
+- Invalid ISBN-13 checksum: Tested.
+- PUT request validation: Tested.
+
+4. IMPLEMENTATION
+-----------------
+- BookRequest DTO
+- ValidIsbn custom annotation
+- IsbnValidator
+- FieldErrorResponse
+- GlobalExceptionHandler
+- ProblemDetail response
+
+5. BUILD
+--------
+Build verification: Run mvn clean package.
+

@@ -1,0 +1,68 @@
+﻿==================================================
+             DAY 29 - BOOKS REST API
+                  OUTPUT
+==================================================
+
+Project: Extended Books REST API
+Framework: Spring Boot 3.5.6
+Java: 17
+Port: 8083
+
+1. JSON CONTENT NEGOTIATION
+--------------------------------------------------
+Endpoint: GET /api/books
+Accept: application/json
+Result: PASSED
+
+Four books returned successfully.
+
+2. XML CONTENT NEGOTIATION
+--------------------------------------------------
+Endpoint: GET /api/books
+Accept: application/xml
+Result: PASSED
+
+Books returned in XML format.
+
+3. PATCH PARTIAL UPDATE
+--------------------------------------------------
+Endpoint: PATCH /api/books/1
+
+Updated field:
+Price: 599
+
+Unchanged fields:
+Title: Java Programming
+Author: James Gosling
+
+Result: PASSED
+
+4. NESTED AUTHOR ENDPOINT - JSON
+--------------------------------------------------
+Endpoint: GET /authors/1/books
+Accept: application/json
+
+Author: James Gosling
+Book: Java Programming
+Price: 599
+
+Result: PASSED
+
+5. NESTED AUTHOR ENDPOINT - XML
+--------------------------------------------------
+Endpoint: GET /authors/1/books
+Accept: application/xml
+
+Result: PASSED
+
+6. UNKNOWN AUTHOR HANDLING
+--------------------------------------------------
+Endpoint: GET /authors/999/books
+Expected: HTTP 404 NOT FOUND
+Actual: HTTP 404 NOT FOUND
+
+Result: PASSED
+
+==================================================
+              ALL TESTS PASSED
+==================================================

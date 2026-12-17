@@ -18,11 +18,19 @@ public class Tag {
     protected Tag() {
     }
 
+    public Tag(String tagName) {
+        this.tagName = tagName;
+    }
+
     public Long getTagId() {
         return tagId;
     }
 
     public String getTagName() {
         return tagName;
+    }
+
+    public void setTagName(String tagName) {
+        this.tagName = tagName;
     }
 }

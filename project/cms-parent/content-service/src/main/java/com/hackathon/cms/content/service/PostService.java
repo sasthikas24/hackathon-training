@@ -6,27 +6,40 @@ import com.hackathon.cms.content.dto.UpdatePostRequest;
 import com.hackathon.cms.content.dto.ReviewPostRequest;
 import com.hackathon.cms.content.dto.SchedulePostRequest;
 import com.hackathon.cms.content.entity.Post;
+import com.hackathon.cms.content.entity.PostRevision;
 import com.hackathon.cms.content.repository.PostRepository;
+import com.hackathon.cms.content.repository.PostRevisionRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Optional;
 
 @Service
 public class PostService {
 
     private final PostRepository postRepository;
+    private final PostRevisionRepository postRevisionRepository;
+    private final ContentSanitizer contentSanitizer;
 
-    public PostService(PostRepository postRepository) {
+    public PostService(
+            PostRepository postRepository,
+            PostRevisionRepository postRevisionRepository,
+            ContentSanitizer contentSanitizer
+    ) {
         this.postRepository = postRepository;
+        this.postRevisionRepository = postRevisionRepository;
+        this.contentSanitizer = contentSanitizer;
     }
 
     @Transactional(readOnly = true)
-    public List<Post> getAllPosts() {
-        return postRepository.findAll();
+    public Page<Post> getAllPosts(Pageable pageable) {
+        return postRepository.findAll(pageable);
     }
 
     @Transactional(readOnly = true)
@@ -37,9 +50,16 @@ public class PostService {
     @Transactional
     public Post createPost(CreatePostRequest request) {
 
+        if (postRepository.existsBySlug(request.slug())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "A post with this slug already exists"
+            );
+        }
+
         Post post = new Post(
                 request.title(),
-                request.content(),
+                contentSanitizer.sanitize(request.content()),
                 request.authorId(),
                 request.slug(),
                 request.seoTitle(),
@@ -56,8 +76,38 @@ public class PostService {
     ) {
         return postRepository.findById(postId)
                 .map(post -> {
+
+                    if (postRepository.existsBySlugAndPostIdNot(
+                            request.slug(), postId)) {
+                        throw new ResponseStatusException(
+                                HttpStatus.CONFLICT,
+                                "Another post already uses this slug"
+                        );
+                    }
+
+                    int nextRevisionNumber = postRevisionRepository
+                            .findTopByPostIdOrderByRevisionNumberDesc(postId)
+                            .map(revision ->
+                                    revision.getRevisionNumber() + 1
+                            )
+                            .orElse(1);
+
+                    // Preserve the previous version before updating.
+                    PostRevision revision = new PostRevision(
+                            post.getPostId(),
+                            nextRevisionNumber,
+                            post.getTitle(),
+                            post.getContent(),
+                            request.editedBy()
+                    );
+
+                    postRevisionRepository.save(revision);
+
+                    // Update with sanitized content.
                     post.setTitle(request.title());
-                    post.setContent(request.content());
+                    post.setContent(
+                            contentSanitizer.sanitize(request.content())
+                    );
                     post.setSlug(request.slug());
                     post.setSeoTitle(request.seoTitle());
                     post.setMetaDescription(request.metaDescription());

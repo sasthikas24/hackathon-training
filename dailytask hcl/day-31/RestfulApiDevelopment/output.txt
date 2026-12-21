@@ -1,0 +1,102 @@
+﻿
+========== DAY 31: API DOCUMENTATION ==========
+
+1. GET ALL BOOKS
+{
+    "value":  [
+                  {
+                      "id":  1,
+                      "title":  "Java Programming",
+                      "author":  "James Gosling",
+                      "price":  550.0
+                  },
+                  {
+                      "id":  2,
+                      "title":  "Spring Boot Basics",
+                      "author":  "Craig Walls",
+                      "price":  650.0
+                  },
+                  {
+                      "id":  3,
+                      "title":  "Clean Code",
+                      "author":  "Robert Martin",
+                      "price":  750.0
+                  },
+                  {
+                      "id":  4,
+                      "title":  "Python for Beginners",
+                      "author":  "John Smith",
+                      "price":  450.0
+                  }
+              ],
+    "Count":  4
+}
+
+2. GET BOOK BY ID
+{
+    "id":  1,
+    "title":  "Java Programming",
+    "author":  "James Gosling",
+    "price":  550.0
+}
+
+3. SEARCH BOOKS
+{
+    "value":  [
+                  {
+                      "id":  1,
+                      "title":  "Java Programming",
+                      "author":  "James Gosling",
+                      "price":  550.0
+                  }
+              ],
+    "Count":  1
+}
+
+4. CREATE BOOK
+{
+    "id":  5,
+    "title":  "Spring Boot Fundamentals",
+    "author":  "John Smith",
+    "price":  599.0
+}
+
+5. UPDATE BOOK
+{
+    "id":  5,
+    "title":  "Advanced Spring Boot",
+    "author":  "John Smith",
+    "price":  799.0
+}
+
+6. DELETE BOOK
+
+
+StatusCode        : 204
+StatusDescription :
+Content           : {}
+RawContent        : HTTP/1.1 204
+                    Date: Mon, 21 Dec 2026
+                    04:20:34 GMT
+
+
+Headers           : {[Date, Mon, 21 Dec 2026
+                    04:20:34 GMT]}
+RawContentLength  : 0
+
+
+7. EXPORT OPENAPI JSON
+OpenAPI Version: 3.1.0
+API Title: Books REST API
+API Version: 1.0.0
+
+8. DOCUMENTED ENDPOINTS
+/api/books/{id}
+/api/books
+/api/books/search
+
+
+
+
+
+

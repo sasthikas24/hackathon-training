@@ -1,0 +1,109 @@
+# Assignment 7 – Spring Security and JWT
+## Test Execution Results
+
+Application: Spring Boot 3.5.7  
+Port: 8080  
+Authentication: JWT Bearer Token  
+Token Expiration: 15 minutes  
+Password Encoding: BCrypt
+
+### 1. Student Login
+
+Endpoint: POST /api/auth/login
+
+Credentials:
+- Username: student_test
+- Password: StudentTest@123
+
+Expected: 200 OK
+
+Actual: Login successful. JWT token generated.
+
+Result: PASS
+
+### 2. Student Profile Access
+
+Endpoint: GET /api/student/profile
+
+Authentication: Student JWT
+
+Expected: 200 OK
+
+Actual:
+Welcome student_test! Student profile accessed.
+
+Result: PASS
+
+### 3. Student Accessing Admin Dashboard
+
+Endpoint: GET /api/admin/dashboard
+
+Authentication: Student JWT
+
+Expected: 403 Forbidden
+
+Actual: Access denied.
+
+Result: PASS
+
+### 4. Admin Login
+
+Endpoint: POST /api/auth/login
+
+Credentials:
+- Username: admin_test
+- Password: AdminTest@123
+
+Expected: 200 OK
+
+Actual: Login successful. JWT token generated.
+
+Result: PASS
+
+### 5. Admin Dashboard Access
+
+Endpoint: GET /api/admin/dashboard
+
+Authentication: Admin JWT
+
+Expected: 200 OK
+
+Actual:
+Welcome admin_test! Admin dashboard accessed.
+
+Result: PASS
+
+### 6. Protected Endpoint Without Token
+
+Endpoint: GET /api/student/profile
+
+Authentication: No token
+
+Expected: 401 Unauthorized
+
+Actual: Access denied.
+
+Result: PASS
+
+### 7. Protected Endpoint With Invalid Token
+
+Endpoint: GET /api/student/profile
+
+Authentication: Invalid JWT
+
+Expected: 401 Unauthorized
+
+Actual: Access denied.
+
+Result: PASS
+
+## Final Summary
+
+Total test scenarios: 7
+
+Successful scenarios: 7
+
+Failed scenarios: 0
+
+Conclusion:
+JWT authentication, token validation, stateless security, and role-based authorization for ADMIN and STUDENT were implemented and tested successfully.

@@ -1,0 +1,23 @@
+ASSIGNMENT 8 – STUDENT CRUD APPLICATION
+========================================
+
+Build Verification
+------------------
+Command:
+mvn clean verify
+
+Result:
+BUILD SUCCESS
+
+Application Startup
+-------------------
+Spring Boot application started successfully.
+
+Testing
+-------
+Swagger API testing was skipped.
+
+Conclusion
+----------
+The Student CRUD application was successfully built using Maven.
+Checkstyle verification completed successfully as part of the Maven build.

@@ -4,6 +4,7 @@ package com.hackathon.cms.content.service;
 import com.hackathon.cms.content.entity.Post;
 import com.hackathon.cms.content.repository.PostRepository;
 
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +22,15 @@ public class ScheduledPublishingService {
     }
 
     @Scheduled(fixedRate = 60000)
+    @CacheEvict(
+            value = {
+                    "publishedPosts",
+                    "publishedPost",
+                    "publishedPostsByCategory",
+                    "publishedPostsByTag"
+            },
+            allEntries = true
+    )
     @Transactional
     public void publishScheduledPosts() {
 
@@ -36,8 +46,6 @@ public class ScheduledPublishingService {
 
             post.setStatus("PUBLISHED");
             post.setPublishedAt(currentTime);
-
-            // Clear scheduled time after publication
             post.setScheduledAt(null);
 
             System.out.println(

@@ -191,4 +191,17 @@ public class PostController {
 
         return ResponseEntity.ok(revisions);
     }
+    @PutMapping("/{id}/return-to-draft")
+    public ResponseEntity<PostResponse> returnRejectedPostToDraft(
+            @PathVariable Long id
+    ) {
+
+        Post post = postService.returnRejectedPostToDraft(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Post not found"
+                ));
+
+        return ResponseEntity.ok(PostResponse.from(post));
+    }
 }

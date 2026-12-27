@@ -13,7 +13,7 @@ public class Post {
     @Column(name = "post_id")
     private Long postId;
 
-    @Column(name = "title", nullable = false)
+    @Column(name = "title", nullable = false, length = 200)
     private String title;
 
     @Column(name = "content", nullable = false, columnDefinition = "TEXT")
@@ -25,13 +25,13 @@ public class Post {
     @Column(name = "author_id", nullable = false)
     private Long authorId;
 
-    @Column(name = "slug", nullable = false)
+    @Column(name = "slug", nullable = false, length = 250)
     private String slug;
 
-    @Column(name = "seo_title")
+    @Column(name = "seo_title", length = 200)
     private String seoTitle;
 
-    @Column(name = "meta_description")
+    @Column(name = "meta_description", length = 300)
     private String metaDescription;
 
     @Column(name = "scheduled_at")

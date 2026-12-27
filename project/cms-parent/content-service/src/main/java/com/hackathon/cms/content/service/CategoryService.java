@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-
+import org.springframework.cache.annotation.CacheEvict;
 @Service
 public class CategoryService {
 
@@ -80,7 +80,7 @@ public class CategoryService {
 
         return categoryRepository.save(category);
     }
-
+    @CacheEvict(value = "publishedPostsByCategory", allEntries = true)
     @Transactional
     public void deleteCategory(Long id) {
         Category category = getCategoryById(id);

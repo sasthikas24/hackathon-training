@@ -5,13 +5,19 @@ import com.hackathon.cms.content.dto.CreatePostRequest;
 import com.hackathon.cms.content.dto.UpdatePostRequest;
 import com.hackathon.cms.content.dto.ReviewPostRequest;
 import com.hackathon.cms.content.dto.SchedulePostRequest;
+
 import com.hackathon.cms.content.entity.Post;
 import com.hackathon.cms.content.entity.PostRevision;
+
 import com.hackathon.cms.content.repository.PostRepository;
 import com.hackathon.cms.content.repository.PostRevisionRepository;
 
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,15 +43,50 @@ public class PostService {
         this.contentSanitizer = contentSanitizer;
     }
 
+    // Retrieve all posts with pagination
     @Transactional(readOnly = true)
     public Page<Post> getAllPosts(Pageable pageable) {
         return postRepository.findAll(pageable);
     }
 
+    // Retrieve and cache published posts
+    @Cacheable(
+            value = "publishedPosts",
+            key = "#pageable.pageNumber + '-' + #pageable.pageSize"
+    )
+    @Transactional(readOnly = true)
+    public Page<Post> getPublishedPosts(Pageable pageable) {
+        return postRepository.findByStatus("PUBLISHED", pageable);
+    }
+
+    // Retrieve and cache one published post
+    @Cacheable(
+            value = "publishedPost",
+            key = "#postId"
+    )
+    @Transactional(readOnly = true)
+    public Optional<Post> getPublishedPostById(Long postId) {
+        return postRepository.findByPostIdAndStatus(
+                postId,
+                "PUBLISHED"
+        );
+    }
+
+    // Retrieve a post by ID
     @Transactional(readOnly = true)
     public Optional<Post> getPostById(Long postId) {
         return postRepository.findById(postId);
     }
+
+    @CacheEvict(
+            value = {
+                    "publishedPosts",
+                    "publishedPost",
+                    "publishedPostsByCategory",
+                    "publishedPostsByTag"
+            },
+            allEntries = true
+    )
 
     @Transactional
     public Post createPost(CreatePostRequest request) {
@@ -69,16 +110,29 @@ public class PostService {
         return postRepository.save(post);
     }
 
+    // Update a post and preserve its previous version
+    @CacheEvict(
+            value = {
+                    "publishedPosts",
+                    "publishedPost",
+                    "publishedPostsByCategory",
+                    "publishedPostsByTag"
+            },
+            allEntries = true
+    )
+
     @Transactional
     public Optional<Post> updatePost(
             Long postId,
             UpdatePostRequest request
     ) {
+
         return postRepository.findById(postId)
                 .map(post -> {
 
                     if (postRepository.existsBySlugAndPostIdNot(
                             request.slug(), postId)) {
+
                         throw new ResponseStatusException(
                                 HttpStatus.CONFLICT,
                                 "Another post already uses this slug"
@@ -92,7 +146,7 @@ public class PostService {
                             )
                             .orElse(1);
 
-                    // Preserve the previous version before updating.
+                    // Preserve the previous version
                     PostRevision revision = new PostRevision(
                             post.getPostId(),
                             nextRevisionNumber,
@@ -103,7 +157,7 @@ public class PostService {
 
                     postRevisionRepository.save(revision);
 
-                    // Update with sanitized content.
+                    // Update with sanitized content
                     post.setTitle(request.title());
                     post.setContent(
                             contentSanitizer.sanitize(request.content())
@@ -116,6 +170,17 @@ public class PostService {
                 });
     }
 
+    // Delete a post
+    @CacheEvict(
+            value = {
+                    "publishedPosts",
+                    "publishedPost",
+                    "publishedPostsByCategory",
+                    "publishedPostsByTag"
+            },
+            allEntries = true
+    )
+
     @Transactional
     public boolean deletePost(Long postId) {
 
@@ -127,6 +192,16 @@ public class PostService {
         return true;
     }
 
+    // Submit a draft for editorial review
+    @CacheEvict(
+            value = {
+                    "publishedPosts",
+                    "publishedPost",
+                    "publishedPostsByCategory",
+                    "publishedPostsByTag"
+            },
+            allEntries = true
+    )
     @Transactional
     public Optional<Post> submitForReview(Long postId) {
 
@@ -144,12 +219,49 @@ public class PostService {
                     return postRepository.save(post);
                 });
     }
+    // Return a rejected post to draft so the author can make corrections
+    @CacheEvict(
+            value = {
+                    "publishedPosts",
+                    "publishedPost",
+                    "publishedPostsByCategory",
+                    "publishedPostsByTag"
+            },
+            allEntries = true
+    )
+    @Transactional
+    public Optional<Post> returnRejectedPostToDraft(Long postId) {
 
+        return postRepository.findById(postId)
+                .map(post -> {
+
+                    if (!"REJECTED".equals(post.getStatus())) {
+                        throw new IllegalStateException(
+                                "Only REJECTED posts can be returned to DRAFT"
+                        );
+                    }
+
+                    post.setStatus("DRAFT");
+
+                    return postRepository.save(post);
+                });
+    }
+    // Approve or reject a post
+    @CacheEvict(
+            value = {
+                    "publishedPosts",
+                    "publishedPost",
+                    "publishedPostsByCategory",
+                    "publishedPostsByTag"
+            },
+            allEntries = true
+    )
     @Transactional
     public Optional<Post> reviewPost(
             Long postId,
             ReviewPostRequest request
     ) {
+
         return postRepository.findById(postId)
                 .map(post -> {
 
@@ -174,11 +286,22 @@ public class PostService {
                 });
     }
 
+    // Schedule a post for future publishing
+    @CacheEvict(
+            value = {
+                    "publishedPosts",
+                    "publishedPost",
+                    "publishedPostsByCategory",
+                    "publishedPostsByTag"
+            },
+            allEntries = true
+    )
     @Transactional
     public Optional<Post> schedulePost(
             Long postId,
             SchedulePostRequest request
     ) {
+
         return postRepository.findById(postId)
                 .map(post -> {
 

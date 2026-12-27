@@ -10,7 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-
+import org.springframework.cache.annotation.CacheEvict;
 import java.util.List;
 
 @Service
@@ -72,7 +72,7 @@ public class TagService {
 
         return tagRepository.save(tag);
     }
-
+    @CacheEvict(value = "publishedPostsByTag", allEntries = true)
     @Transactional
     public void deleteTag(Long tagId) {
 

@@ -8,6 +8,7 @@ import com.hackathon.cms.content.repository.CategoryRepository;
 import com.hackathon.cms.content.repository.PostCategoryRepository;
 import com.hackathon.cms.content.repository.PostRepository;
 
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,8 +49,8 @@ public class PostCategoryService {
                         "Category not found with ID: " + categoryId
                 ));
     }
+
     @Transactional(readOnly = true)
-    // View categories assigned to a post
     public List<Category> getCategoriesByPostId(Long postId) {
 
         validatePost(postId);
@@ -63,7 +64,7 @@ public class PostCategoryService {
         return categoryRepository.findAllById(categoryIds);
     }
 
-    // Replace all category assignments for a post
+    @CacheEvict(value = "publishedPostsByCategory", allEntries = true)
     @Transactional
     public List<Category> assignCategories(
             Long postId,
@@ -83,8 +84,7 @@ public class PostCategoryService {
         postCategoryRepository.deleteByPostId(postId);
 
         List<PostCategory> assignments = categoryIds.stream()
-                .map(categoryId ->
-                        new PostCategory(postId, categoryId))
+                .map(categoryId -> new PostCategory(postId, categoryId))
                 .toList();
 
         postCategoryRepository.saveAll(assignments);
@@ -92,7 +92,7 @@ public class PostCategoryService {
         return categoryRepository.findAllById(categoryIds);
     }
 
-    // Add one category without removing existing assignments
+    @CacheEvict(value = "publishedPostsByCategory", allEntries = true)
     @Transactional
     public void addCategory(Long postId, Long categoryId) {
 
@@ -113,7 +113,7 @@ public class PostCategoryService {
         );
     }
 
-    // Remove one category from a post
+    @CacheEvict(value = "publishedPostsByCategory", allEntries = true)
     @Transactional
     public void removeCategory(Long postId, Long categoryId) {
 

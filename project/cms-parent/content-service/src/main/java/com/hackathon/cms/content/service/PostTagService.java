@@ -8,6 +8,7 @@ import com.hackathon.cms.content.repository.PostRepository;
 import com.hackathon.cms.content.repository.PostTagRepository;
 import com.hackathon.cms.content.repository.TagRepository;
 
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,6 +50,7 @@ public class PostTagService {
             );
         }
     }
+
     @Transactional(readOnly = true)
     public List<Tag> getTagsByPostId(Long postId) {
 
@@ -63,6 +65,7 @@ public class PostTagService {
         return tagRepository.findAllById(tagIds);
     }
 
+    @CacheEvict(value = "publishedPostsByTag", allEntries = true)
     @Transactional
     public List<Tag> assignTags(
             Long postId,
@@ -90,6 +93,7 @@ public class PostTagService {
         return tagRepository.findAllById(tagIds);
     }
 
+    @CacheEvict(value = "publishedPostsByTag", allEntries = true)
     @Transactional
     public void addTag(Long postId, Long tagId) {
 
@@ -106,6 +110,7 @@ public class PostTagService {
         postTagRepository.save(new PostTag(postId, tagId));
     }
 
+    @CacheEvict(value = "publishedPostsByTag", allEntries = true)
     @Transactional
     public void removeTag(Long postId, Long tagId) {
 

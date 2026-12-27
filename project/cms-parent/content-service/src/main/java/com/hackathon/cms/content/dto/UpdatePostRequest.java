@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 public record UpdatePostRequest(
 
         @NotBlank(message = "Post title is required")
-        @Size(max = 255, message = "Title cannot exceed 255 characters")
+        @Size(max = 200, message = "Title cannot exceed 200 characters")
         String title,
 
         @NotBlank(message = "Post content is required")

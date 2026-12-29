@@ -1,0 +1,166 @@
+DAY 35 — SERVICE 1
+Employee REST API | Verification and output record
+
+PROJECT
+- Java: 17
+- Spring Boot: 3.5.7
+- Build: Maven
+- Persistence: Spring Data JPA + H2 in-memory database
+- API documentation: Swagger UI
+
+IMPLEMENTED
+[✓] Layered architecture: Controller, Service, Repository, Entity and Request DTO
+[✓] GET all employees
+[✓] GET employee by ID
+[✓] POST create employee
+[✓] PUT update employee
+[✓] DELETE employee
+[✓] Request validation: required fields, email format, field lengths and positive salary
+[✓] Duplicate email protection
+[✓] Centralized exception handling
+[✓] JPA entity and repository
+[✓] @Transactional write operations and read-only transaction default
+[✓] Swagger/OpenAPI configuration
+
+RUN COMMANDS
+mvn clean test
+mvn clean package
+mvn spring-boot:run
+
+IMPORTANT
+This is a generated verification record/template. The commands and HTTP requests below are expected checks, not claims that they have already been executed on the user's computer. After running them, add the actual console output or screenshots here.
+
+EXPECTED API CHECKS
+1. POST /api/employees with a valid request -> 201 Created.
+2. GET /api/employees -> 200 OK and employee list.
+3. GET /api/employees/1 -> 200 OK when ID 1 exists.
+4. POST with an empty name or invalid email -> 400 Bad Request.
+5. POST using an existing email -> 409 Conflict.
+6. GET an unknown employee ID -> 404 Not Found.
+7. PUT /api/employees/1 with valid data -> 200 OK.
+8. DELETE /api/employees/1 -> 204 No Content.
+9. Swagger UI -> http://localhost:8080/swagger-ui.html.
+10. H2 console -> http://localhost:8080/h2-console.
+
+PS C:\Users\sasth\OneDrive\Desktop\hackathon training\dailytask hcl\day-35\employee-service> mvn clean test
+[INFO] Scanning for projects...
+[INFO] Loaded 25114 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -------------------< com.hackathon:employee-service >-------------------
+[INFO] Building employee-service 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ employee-service ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ employee-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ employee-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 9 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ employee-service ---
+[INFO] skip non existing resourceDirectory C:\Users\sasth\OneDrive\Desktop\hackathon training\dailytask hcl\day-35\employee-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ employee-service ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ employee-service ---
+[INFO] No tests to run.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.235 s
+[INFO] Finished at: 2026-12-29T09:42:31+05:30
+[INFO] ------------------------------------------------------------------------
+PS C:\Users\sasth\OneDrive\Desktop\hackathon training\dailytask hcl\day-35\employee-service> mvn spring-boot:run
+[INFO] Scanning for projects...
+[INFO] Loaded 25114 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -------------------< com.hackathon:employee-service >-------------------
+[INFO] Building employee-service 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.5.7:run (default-cli) > test-compile @ employee-service >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ employee-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ employee-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ employee-service ---
+[INFO] skip non existing resourceDirectory C:\Users\sasth\OneDrive\Desktop\hackathon training\dailytask hcl\day-35\employee-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ employee-service ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] <<< spring-boot:3.5.7:run (default-cli) < test-compile @ employee-service <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.5.7:run (default-cli) @ employee-service ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2026-12-29T09:43:23.324+05:30  INFO 8500 --- [employee-service] [           main] c.h.day35.EmployeeServiceApplication     : Starting EmployeeServiceApplication using Java 17.0.21.1 with PID 8500 (C:\Users\sasth\OneDrive\Desktop\hackathon training\dailytask hcl\day-35\employee-service\target\classes started by sasth in C:\Users\sasth\OneDrive\Desktop\hackathon training\dailytask hcl\day-35\employee-service)
+2026-12-29T09:43:23.328+05:30  INFO 8500 --- [employee-service] [           main] c.h.day35.EmployeeServiceApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T09:43:24.407+05:30  INFO 8500 --- [employee-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T09:43:24.487+05:30  INFO 8500 --- [employee-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 64 ms. Found 1 JPA repository interface.
+2026-12-29T09:43:25.349+05:30  INFO 8500 --- [employee-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-29T09:43:25.380+05:30  INFO 8500 --- [employee-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-29T09:43:25.381+05:30  INFO 8500 --- [employee-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-12-29T09:43:25.635+05:30  INFO 8500 --- [employee-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-29T09:43:25.637+05:30  INFO 8500 --- [employee-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2215 ms
+2026-12-29T09:43:26.085+05:30  INFO 8500 --- [employee-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-29T09:43:26.199+05:30  INFO 8500 --- [employee-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.33.Final
+2026-12-29T09:43:26.282+05:30  INFO 8500 --- [employee-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-29T09:43:27.136+05:30  INFO 8500 --- [employee-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T09:43:27.180+05:30  INFO 8500 --- [employee-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T09:43:27.543+05:30  INFO 8500 --- [employee-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:day35db user=SA
+2026-12-29T09:43:27.545+05:30  INFO 8500 --- [employee-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T09:43:27.679+05:30  INFO 8500 --- [employee-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+        Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+        Database driver: undefined/unknown
+        Database version: 2.3.232
+        Autocommit mode: undefined/unknown
+        Isolation level: undefined/unknown
+        Minimum pool size: undefined/unknown
+        Maximum pool size: undefined/unknown
+2026-12-29T09:43:29.212+05:30  INFO 8500 --- [employee-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    create table employees (
+        id bigint generated by default as identity,
+        department varchar(80) not null,
+        email varchar(150) not null,
+        name varchar(100) not null,
+        salary numeric(12,2) not null,
+        primary key (id)
+    )
+Hibernate: 
+    alter table if exists employees 
+       drop constraint if exists UKj9xgmd0ya5jmus09o0b8pqrpb
+Hibernate: 
+    alter table if exists employees 
+       add constraint UKj9xgmd0ya5jmus09o0b8pqrpb unique (email)
+2026-12-29T09:43:29.339+05:30  INFO 8500 --- [employee-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T09:43:30.133+05:30  WARN 8500 --- [employee-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-29T09:43:30.626+05:30  INFO 8500 --- [employee-service] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:day35db'
+2026-12-29T09:43:30.774+05:30  INFO 8500 --- [employee-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-29T09:43:30.785+05:30  INFO 8500 --- [employee-service] [           main] c.h.day35.EmployeeServiceApplication     : Started EmployeeServiceApplication in 8.197 seconds (process running for 8.817)
+2026-12-29T09:43:30.791+05:30  WARN 8500 --- [employee-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-29T09:43:30.792+05:30  WARN 8500 --- [employee-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+
+
+

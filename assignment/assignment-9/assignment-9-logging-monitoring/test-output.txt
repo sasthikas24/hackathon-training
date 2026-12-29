@@ -1,0 +1,27 @@
+Assignment 9 - Suggested verification commands
+
+1) Build:
+   mvn clean package
+   Expected: BUILD SUCCESS
+
+2) Start:
+   mvn spring-boot:run
+   Expected: Started LoggingApplication
+
+3) Successful request:
+   POST /api/tasks {"name":"Prepare report"}
+   Expected: HTTP 200 and a success message
+
+4) Validation failure:
+   POST /api/tasks {"name":""}
+   Expected: HTTP 400 and a validation message; WARN log
+
+5) Service failure:
+   POST /api/tasks {"name":"fail"}
+   Expected: HTTP 500 and a generic error message; ERROR log
+
+6) Health:
+   GET /actuator/health
+   Expected: {"status":"UP"}
+
+Capture your own terminal screenshot after running these commands. Do not submit this expected-output text as proof that the application was executed.

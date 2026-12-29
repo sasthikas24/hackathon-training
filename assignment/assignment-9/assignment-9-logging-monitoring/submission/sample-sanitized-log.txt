@@ -1,0 +1,7 @@
+2026-12-29 INFO  [requestId=assignment9-demo-001] TaskController - Task request received
+2026-12-29 INFO  [requestId=assignment9-demo-001] TaskService - Task processed successfully
+2026-12-29 WARN  [requestId=assignment9-demo-002] GlobalExceptionHandler - Validation failed: name is required
+2026-12-29 ERROR [requestId=assignment9-demo-003] TaskService - Task processing failed
+2026-12-29 INFO  [requestId=assignment9-demo-004] TaskService - Correlation test successful
+
+Sanitization: No passwords, tokens, credentials or personal information included.

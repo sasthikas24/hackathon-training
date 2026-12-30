@@ -1,0 +1,41 @@
+PS C:\Users\sasth\OneDrive\Desktop\hackathon training> try {
+>>     Invoke-RestMethod -Uri "http://localhost:8083/api/books"
+>> } catch {
+>>     $_.Exception.Response.StatusCode.value__
+>> }
+401
+PS C:\Users\sasth\OneDrive\Desktop\hackathon training> $pair = "user:User@123"
+>> $token = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes($pair))
+>> $headers = @{ Authorization = "Basic $token" }
+>> 
+>> Invoke-RestMethod -Uri "http://localhost:8083/api/books" -Headers $headers
+PS C:\Users\sasth\OneDrive\Desktop\hackathon training> Invoke-RestMethod -Uri "http://localhost:8083/api/books" -Method Post -Headers $headers -ContentType "application/json" -Body '{"title":"Test Book","author":"Test Author","price":299}'
+Invoke-RestMethod : {"status":403,"error":"F
+orbidden","message":"You do not have 
+permission to access this resource","timesta
+mp":"2026-12-30T12:04:40.0270452"}
+At line:1 char:1
++ Invoke-RestMethod -Uri 
+"http://localhost:8083/api/books" -Method 
+Post ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperat 
+   ion: (System.Net.HttpWebRequest:HttpWeb  
+  Request) [Invoke-RestMethod], WebExcept   
+ ion
+    + FullyQualifiedErrorId : WebCmdletWebR 
+   esponseException,Microsoft.PowerShell.C  
+  ommands.InvokeRestMethodCommand
+PS C:\Users\sasth\OneDrive\Desktop\hackathon training> $pair = "admin:Admin@123"
+>> $token = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes($pair))
+>> $headers = @{ Authorization = "Basic $token" }
+>> 
+>> Invoke-RestMethod -Uri "http://localhost:8083/api/books" -Method Post -Headers $headers -ContentType "application/json" -Body '{"title":"Spring Security","author":"HCL Training","price":499}'
+
+id title           author       price
+-- -----           ------       -----
+ 1 Spring Security HCL Training   499
+
+
+PS C:\Users\sasth\OneDrive\Desktop\hackathon training> 
